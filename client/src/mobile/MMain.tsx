@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { useTransmission } from '../lib/useTransmission';
 import { LogoVideo, useTargetCycle } from '../screens/MainFx';
 import { Counter } from '../fx/Hud';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
 import { asset, useContent } from '../lib/content';
 import { seoulParts, useNow } from '../lib/session';
@@ -46,8 +46,9 @@ export function MPopup({ onClose }: { onClose: () => void }) {
 
 export default function MMain() {
   const navigate = useNavigate();
-  // Phones: no automatic transmission on first entry — only via '상부 교신 다시보기'.
-  const [popup, setPopup] = useState(false);
+  const location = useLocation();
+  // the transmission plays right after the access code (same as desktop); '상부 교신 다시보기' replays it
+  const [popup, setPopup] = useState<boolean>(() => Boolean((location.state as { popup?: boolean } | null)?.popup));
   const [log, setLog] = useState<string[]>([]);
   const [name, setName] = useState('');
   const [sent, setSent] = useState(false);
