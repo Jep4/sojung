@@ -28,7 +28,7 @@ export function MPopup({ onClose }: { onClose: () => void }) {
   const { video, ref, progress, cue, onEnded } = useTransmission(transmission, onClose);
   // portal: the screen-transition wrapper animates `transform`, which would re-anchor position:fixed
   return createPortal(
-    <div className="m-popup" role="dialog" aria-modal="true" aria-label="상부 교신">
+    <div className={`m-popup${video ? ' has-video' : ''}`} role="dialog" aria-modal="true" aria-label="상부 교신">
       {video
         ? <video ref={ref} className="m-popup-video" src={asset(video)} muted autoPlay playsInline preload="auto" onEnded={onEnded} />
         : <div className="m-popup-noise static-noise"><img src={asset('popup/noise.webp')} alt="" /></div>}
