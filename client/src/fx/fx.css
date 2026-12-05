@@ -127,11 +127,6 @@ html.qa.qa-hover .equip-card .equip-img.hover { opacity: 1 !important; }
 .restricted.denied { color: #ff2a2a !important; animation: shake .45s, flicker .3s steps(2) 2 !important; }
 .m-agent.locked.denied .m-agent-box { animation: shake .45s; box-shadow: inset 0 0 0 1px #ff2a2a; }
 .m-agent.locked.denied .restricted { color: #ff2a2a; }
-/* phone: the 16:9 transmission sits in the middle of a black screen, subtitles under it */
-.m-popup.has-video { background: #000; }
-.m-popup.has-video .m-popup-shade { display: none; }
-.m-popup-video { position: absolute; left: 0; top: 50%; width: 100%; height: auto; aspect-ratio: 16 / 9; transform: translateY(-50%); object-fit: contain; background: #000; }
-.m-popup.has-video .m-popup-sub { bottom: auto; top: calc(50% + 28.125vw + 28px); }
 
 /* ===== main screen motion graphics ===== */
 /* intro: axes draw out from the centre, panels drop in, feeds power on one by one */
@@ -268,7 +263,7 @@ html.qa .fx-only { display: none !important; }
 
 /* Reduced motion: no flashes, shakes or glitches; drifts and rotations stay */
 @media (prefers-reduced-motion: reduce) {
-  .screen-in, .sweep, .popup, .m-popup { animation: none !important; }
+  .screen-in, .sweep, .popup, .m-popup-backdrop { animation: none !important; }
   .sweep { display: none; }
   .cctv > img, .m-cam .m-feed > img { animation: none !important; }
   .blink, .restricted, .boot, a.txt:hover, button.txt:hover, .shake, .pw-slots .pw-slot, .static-noise > img { animation: none !important; }

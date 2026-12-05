@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useTransmission } from '../lib/useTransmission';
+import { PopupFrame } from '../screens/Popup';
 import { LogoVideo, useTargetCycle } from '../screens/MainFx';
 import { Counter } from '../fx/Hud';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
-import { asset, useContent } from '../lib/content';
+import { asset } from '../lib/content';
 import { seoulParts, useNow } from '../lib/session';
-import { Scramble, Typewriter } from '../fx/Scramble';
+import { Scramble } from '../fx/Scramble';
 import { MImg, MShell } from './kit';
 
 const CAM_LABELS = ['CAM 0127 / 13TH FLOOR OFFICE', 'CAM 0153 / 9TH FLOOR OFFICE', 'CAM 0045 / IN-HOUSE HOSPITAL', 'CAM 1497 / CONTROL ROOM'];
@@ -24,21 +24,20 @@ function Stamp({ offset }: { offset: number }) {
 }
 
 export function MPopup({ onClose }: { onClose: () => void }) {
-  const { transmission } = useContent();
-  const { video, ref, progress, cue, onEnded } = useTransmission(transmission, onClose);
+  // same frame as the desktop popup, scaled to the phone width and centred on a black screen
+  const [scale, setScale] = useState(() => window.innerWidth / 1600);
+  useEffect(() => {
+    const fit = () => setScale(window.innerWidth / 1600);
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
   // portal: the screen-transition wrapper animates `transform`, which would re-anchor position:fixed
   return createPortal(
-    <div className={`m-popup${video ? ' has-video' : ''}`} role="dialog" aria-modal="true" aria-label="상부 교신">
-      {video
-        ? <video ref={ref} className="m-popup-video" src={asset(video)} muted autoPlay playsInline preload="auto" onEnded={onEnded} />
-        : <div className="m-popup-noise static-noise"><img src={asset('popup/noise.webp')} alt="" /></div>}
-      <div className="m-popup-shade" />
-      <div className="m-popup-tag"><span className="dot blink" />IN COMMUNICATION</div>
-      <button type="button" className="m-popup-x" onClick={onClose} aria-label="닫기">X</button>
-      {video
-        ? cue && <p key={cue.t0} className="m-popup-sub"><Typewriter text={cue.text} speed={38} /></p>
-        : <p className="m-popup-sub"><Typewriter text={transmission.subtitle} delay={700} speed={90} /></p>}
-      <div className="m-popup-bar"><span style={{ width: `${progress * 100}%` }} /></div>
+    <div className="m-popup" role="dialog" aria-modal="true" aria-label="상부 교신">
+      <div className="m-popup-backdrop" onClick={onClose} />
+      <div className="m-popup-fit" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+        <PopupFrame x={0} y={0} onClose={onClose} bigClose />
+      </div>
     </div>,
     document.body,
   );
